@@ -1,6 +1,7 @@
 Butterflies of Keralam - Mobile Application for Education and Conservation.
-
+-----------
 This app is designed to help nature enthusiasts, researchers, and curious minds learn about and identify Butterfly species found in Keralam.
+-----------
 Features:-
 -----------
 - Digital Field Guide works offline.
