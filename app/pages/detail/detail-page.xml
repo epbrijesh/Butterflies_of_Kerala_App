@@ -1,0 +1,79 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" navigatingTo="onNavigatingTo" class="page-background">
+  <ActionBar title="" class="action-bar">
+  
+  </ActionBar>
+
+  <GridLayout rows="*" columns="*">
+  <ScrollView class="edge-to-edge-bottom" col="0" row="0">
+    <StackLayout class="detail-container p-2">
+      <StackLayout class="info-card">
+        <Label text="{{ 'ID: ' + species.id }}" textWrap="true" class="text-center text-lg font-bold" color="#00008B" />
+      </StackLayout>
+
+      <StackLayout class="info-card" doubleTap="{{ copyScientificInfo }}">
+        <Label text="{{ species.scientificName }}" textWrap="true" class="text-center leading-none text-2xl font-bold" color="#00008B" />
+        <Label text="{{ species.sciName }}" textWrap="true" class="text-center text-md  leading-none" color="#333333" />
+        <Label text="{{ species.commonName }}" textWrap="true" class="text-center leading-none text-2xl font-bold" color="#000dff" />
+        <Label text="{{ species.malayalamName }}" textWrap="true" class="text-center leading-none text-2xl font-bold" color="#B22222" />
+        <Label text="{{ species.family }}" textWrap="true" class="text-center text-md font-bold  leading-none" color="#006400" />
+      </StackLayout>
+    
+      <GridLayout>
+        <ScrollView id="mainPhotoScrollView" minZoom="1" maxZoom="4">
+          <Image src="{{ species.mainPhoto }}" class="rounded-lg m-0" 
+                 pinch="{{ onPinch }}" 
+                 doubleTap="{{ onDoubleTap }}"
+                 pan="{{ onPan }}" />
+        </ScrollView>
+      </GridLayout>
+
+      <Button text="{{ checklistButtonText }}" tap="{{ onChecklistTap }}" 
+              class="{{ isInChecklist ? 'bg-red-400' : 'bg-yellow-400' }}" />
+
+      <StackLayout class="info-card">    
+        <Label text="{{ species.description1 + ' ' + species.description2 + ' ' + species.description3 + ' ' + species.description4 + ' ' + species.description5}}" textWrap="true" class="text-center text-md  leading-none" color="#333333" />
+      </StackLayout>
+
+      <StackLayout class="info-card" visibility="{{ species.wingspan ? 'visible' : 'collapsed' }}">
+        <Label text="Wingspan" class="text-center text-lg font-bold" color="#00008B" />
+        <Label text="{{ species.wingspan }}" textWrap="true" class="text-center text-md" color="#333333" />
+      </StackLayout>
+
+      <StackLayout class="info-card" visibility="{{ species.hostPlants &amp;&amp; species.hostPlants.length ? 'visible' : 'collapsed' }}">
+        <Label text="Host Plants" class="text-center text-lg font-bold" color="#00008B" />
+        <Repeater items="{{ species.hostPlants }}">
+          <Repeater.itemTemplate>
+            <Label text="{{ name }}" textWrap="true" class="text-center text-md external-link p-1" color="#1E90FF" tap="{{ $parents['Repeater'].onHostPlantTap }}" />
+          </Repeater.itemTemplate>
+        </Repeater>
+      </StackLayout>
+
+      <Repeater items="{{ species.photos }}" class="photo-container">
+        <Repeater.itemTemplate>
+          <StackLayout>
+            <GridLayout>
+              <ScrollView minZoom="1" maxZoom="4">
+                <Image src="{{ url }}" class="rounded-lg m-0"
+                       pinch="{{ $parents['Repeater'].onPinch }}"
+                       doubleTap="{{ $parents['Repeater'].onDoubleTap }}"
+                       pan="{{ $parents['Repeater'].onPan }}" />
+              </ScrollView>
+            </GridLayout>
+            <Label text="{{ credit }}" tap="{{ $parents['Repeater'].onCreditTap }}" class="leading-none text-center text-sm p-2 external-link" textWrap="true" />
+          </StackLayout>
+        </Repeater.itemTemplate>
+      </Repeater>
+
+      <StackLayout class="info-card">
+        <Button text="View Species Page" tap="{{ onSpeciesLinkTap }}" 
+                class="nature-button" backgroundColor="#1E90FF" />
+        <Button text="View on Wikipedia" tap="{{ onWikipediaLinkTap }}" 
+                class="nature-button" />
+        <Button text="Copy Details" tap="{{ copyToClipboard }}" 
+                class="nature-button" backgroundColor="#228B22" />
+      </StackLayout>
+    </StackLayout>
+  </ScrollView>
+    <Button text="◄" tap="{{ goBack }}" class="fab-back" backgroundColor="#008080" col="0" row="0" horizontalAlignment="right" verticalAlignment="bottom" />
+  </GridLayout>
+</Page>

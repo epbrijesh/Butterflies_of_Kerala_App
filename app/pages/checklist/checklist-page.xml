@@ -1,0 +1,72 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" navigatingTo="onNavigatingTo" class="page-background">
+  <ActionBar title="" class="action-bar">
+  
+  </ActionBar>
+
+  <GridLayout rows="*" columns="*">
+  <ScrollView class="edge-to-edge-bottom" col="0" row="0">
+    <StackLayout class="p-2">
+      <!-- Top Action Card -->
+      <StackLayout class="info-card m-1 p-2">
+        <GridLayout rows="auto, auto" columns="*, *" class="p-1">
+        
+         <Button text="New Checklist" tap="{{ createNewChecklist }}" 
+                  class="nature-button" backgroundColor="#009aff" width="160" height="40" col="0" row="0" margin="2" />
+                  
+          <Button text="Edit Checklist" tap="{{ editChecklistDetails }}" 
+                  class="nature-button" width="160" height="40" col="0" row="1" margin="2" />
+                  
+          <Button text="Export" tap="{{ exportChecklist }}" 
+                  class="nature-button" backgroundColor="#daa520" width="160" height="40" col="1" row="0" margin="2" />
+                  
+
+          <Button text="Delete" tap="{{ deleteChecklist }}" 
+                  class="nature-button" backgroundColor="#7f2222" width="160" height="40" col="1" row="1" margin="2" />
+        </GridLayout>
+      </StackLayout>
+
+      <!-- Active Checklist Selector -->
+      <GridLayout rows="auto" columns="*, auto" class="info-card m-1 p-1">
+        <StackLayout col="0">
+          <Label text="{{ activeChecklistName }}" class="text-lg font-bold leading-none" color="#2F5233" />
+          <Label text="{{ activeChecklist.place || 'No location set' }}" class="text-sm leading-none" color="#4A7856" />
+        </StackLayout>
+        <Button text="Switch" tap="{{ showChecklistPicker }}" 
+                class="nature-button" backgroundColor="#800080" width="80" height="40" col="1" />
+      </GridLayout>
+
+      <!-- Sort Controls -->
+      <GridLayout rows="auto" columns="auto, auto, auto" class="p-2">
+        <Label text="Sort:" class="py-2 px-1" fontSize="12" col="0" />
+        <Button text="ID" tap="{{ sortById }}" 
+                class="{{ sortType === 'id' ? 'nature-button' : 'text-button' }}" 
+                width="60" height="25" col="1" margin="0 2" />
+        <Button text="Name" tap="{{ sortByName }}" 
+                class="{{ sortType === 'name' ? 'nature-button' : 'text-button' }}" 
+                width="60" height="25" col="2" margin="0 2" />
+      </GridLayout>
+
+      <!-- Species List -->
+      <Repeater items="{{ checklistItems }}" class="p-2">
+        <Repeater.itemTemplate>
+          <GridLayout columns="auto, *" rows="auto" class="species-card" tap="{{ $parents['Repeater'].onItemTapFromRepeater }}">
+            <StackLayout row="0" col="0">
+              <Label text="{{ 'Sl.No: ' + serialNumber + ' | ID: ' + id }}" class="text-sm font-bold p-1" color="#4A7856" />
+              <Image src="{{ mainPhoto }}" width="120" height="100" 
+                     stretch="aspectFill" class="rounded-lg m-1" />
+            </StackLayout>
+            <StackLayout row="0" col="1" class="p-3">
+              <Label text="{{ scientificName }}" textWrap="true" class="leading-none text-xl" color="#00008B" />
+              <Label text="{{ sciName }}" textWrap="true" class="text-md leading-none" color="#333333" />
+              <Label text="{{ commonName }}" textWrap="true" class="leading-none text-xl" color="#000dff"/>
+              <Label text="{{ malayalamName }}" textWrap="true" class="leading-none text-xl" color="#B22222" />
+            </StackLayout>
+          </GridLayout>
+        </Repeater.itemTemplate>
+      </Repeater>
+      <StackLayout height="72" />
+    </StackLayout>
+  </ScrollView>
+    <Button text="◄" tap="{{ goBack }}" class="fab-back" backgroundColor="#008080" col="0" row="0" horizontalAlignment="right" verticalAlignment="bottom" />
+  </GridLayout>
+</Page>

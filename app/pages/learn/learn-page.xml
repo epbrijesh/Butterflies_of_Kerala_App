@@ -1,0 +1,44 @@
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" class="page-background" navigatingTo="onNavigatingTo">
+  <ActionBar title="" class="action-bar">
+  
+  </ActionBar>
+  <GridLayout rows="*" columns="*">
+  <ScrollView class="edge-to-edge-bottom" col="0" row="0">
+    <StackLayout class="p-4">
+      <StackLayout class="info-card">
+        <Label text="കേരളത്തിലെ ചിത്രശലഭങ്ങള്‍" textWrap="true" class="leading-none section-title text-center" />
+        <Label textWrap="true" class="mb-4 text-center" color="#333333"
+         text="ചിത്രശലഭങ്ങൾ അഥവാ പൂമ്പാറ്റകൾ ലെപിഡോപ്റ്റെറ ഓർഡറിൽപ്പെടുന്ന ഷഡ്പദങ്ങളാണ്. ലോകത്താകമാനം 18,500-ലധികം ചിത്രശലഭ ഇനങ്ങൾ കണ്ടെത്തിയിട്ടുണ്ട്. ഇന്ത്യയിൽ 1,800-ലധികം ഇനങ്ങൾ കാണപ്പെടുന്നു. കേരളത്തിൽ 5 കുടുംബങ്ങളിലായി 320-ലധികം ഇനം ചിത്രശലഭങ്ങൾ കാണപ്പെടുന്നു. പശ്ചിമഘട്ടത്തിലെ ജൈവവൈവിധ്യത്തിന്റെ ഭാഗമായി, കേരളത്തിൽ നിരവധി അപൂർവ്വവും തദ്ദേശീയവുമായ ചിത്രശലഭ ഇനങ്ങൾ കാണപ്പെടുന്നു." />
+      </StackLayout>
+
+      <StackLayout class="info-card">
+        <Label text="Guide Images" class="section-title text-center" />
+        <Image src="~/assets/app_learn_page1.jpg" stretch="aspectFit" class="mb-4 rounded-lg" />
+        <Image src="~/assets/app_learn_page2.jpg" stretch="aspectFit" class="mb-4 rounded-lg" />
+		<Label textWrap="true" class="mb-4 text-center" color="#333333"
+         text="കേരളത്തിലെ ചിത്രശലഭങ്ങളെക്കുറിച്ച് വിശദമായ ഗൈഡുകൾ ലഭ്യമാണ്. ചുവടെയുള്ള ലിങ്കുകളിൽ നിന്ന് കൂടുതൽ വിവരങ്ങൾ ലഭിക്കും." />
+      </StackLayout>
+	  
+      <StackLayout class="info-card">
+        <Label text="Books about Butterflies of South India" class="section-title text-center" textWrap="true" />
+        <GridLayout columns="auto, *" class="mb-2">
+          <Label text="📚" class="leaf-bullet" col="0" />
+          <Label text="Learning Butterflies by Brijesh Pookkottur" textWrap="true" col="1" 
+                 class="external-link" tap="{{ openButterflyBook }}" />
+        </GridLayout>
+        <GridLayout columns="auto, *" class="mb-2">
+          <Label text="📚" class="leaf-bullet" col="0" />
+          <Label text="Butterflies of the Western Ghats by Dr. Raju Kasambe" textWrap="true" col="1" 
+                 class="external-link" tap="{{ openWesternGhatsBook }}" />
+        </GridLayout>
+        <GridLayout columns="auto, *" class="mb-2">
+          <Label text="📚" class="leaf-bullet" col="0" />
+          <Label text="Koodu Magazine -  2014 May - Butterfly Special" textWrap="true" col="1" 
+                 class="external-link" tap="{{ openButterflyWatchingBook }}" />
+        </GridLayout>
+      </StackLayout>
+    </StackLayout>
+  </ScrollView>
+    <Button text="◄" tap="{{ goBack }}" class="fab-back" backgroundColor="#008080" col="0" row="0" horizontalAlignment="right" verticalAlignment="bottom" />
+  </GridLayout>
+</Page>

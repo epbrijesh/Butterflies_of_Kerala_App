@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Page xmlns="http://schemas.nativescript.org/tns.xsd" navigatingTo="onNavigatingTo" class="page-background">
+  <ActionBar title="" class="action-bar">
+  
+  </ActionBar>
+
+  <GridLayout rows="*" columns="*">
+  <ScrollView class="edge-to-edge-bottom" col="0" row="0">
+    <StackLayout class="p-2">
+      <!-- Top Action Card -->
+      <StackLayout class="info-card m-1 p-2">
+        <GridLayout rows="auto, auto, auto" columns="*, *" class="p-1">
+          <Button text="New Transect" tap="{{ createNewTransect }}" 
+                  class="nature-button" backgroundColor="#009aff" width="160" height="40" col="0" row="0" margin="2" />
+                  
+          <Button text="Edit Transect" tap="{{ editTransectDetails }}" 
+                  class="nature-button" width="160" height="40" col="0" row="1" margin="2" />
+                  
+          <Button text="Export" tap="{{ exportTransect }}" 
+                  class="nature-button" backgroundColor="#daa520" width="160" height="40" col="1" row="0" margin="2" />
+                  
+          <Button text="Delete" tap="{{ deleteTransect }}" 
+                  class="nature-button" backgroundColor="#7f2222" width="160" height="40" col="1" row="1" margin="2" />
+        </GridLayout>
+      </StackLayout>
+
+      <!-- Active Transect Info -->
+      <GridLayout rows="auto" columns="*, auto" class="info-card m-1 p-1">
+        <StackLayout col="0">
+          <Label text="{{ activeTransectDate }}" class="text-lg font-bold leading-none" color="#2F5233" />
+          <Label text="{{ 'Duration: ' + activeTransectDuration }}" class="text-sm leading-none" color="#4A7856" />
+        </StackLayout>
+        <Button text="Switch" tap="{{ showTransectPicker }}" 
+                class="nature-button" backgroundColor="#800080" width="80" height="40" col="1" />
+      </GridLayout>
+
+      <!-- Tab Selector -->
+      <GridLayout rows="auto" columns="*, *" class="m-1">
+        <Button text="Species" tap="{{ selectSpeciesTab }}" 
+                class="{{ isSpeciesTab ? 'nature-button' : 'text-button' }}" 
+                width="100%" height="40" col="0" margin="1" backgroundColor="#006400" />
+        <Button text="Locations" tap="{{ selectLocationsTab }}" 
+                class="{{ isLocationsTab ? 'nature-button' : 'text-button' }}" 
+                width="100%" height="40" col="1" margin="1"  backgroundColor="#C71585" />
+      </GridLayout>
+
+      <!-- ===== Species Tab ===== -->
+      <StackLayout visibility="{{ isSpeciesTab ? 'visible' : 'collapsed' }}">
+        <!-- Search and Add Species -->
+        <GridLayout rows="auto" columns="*, auto" class="p-1">
+          <SearchBar hint="Search species to add..." text="{{ searchQuery }}" 
+                     submit="{{ onSearch }}" clear="{{ onClear }}"
+                     class="search-bar" height="35" col="0" />
+          <Button text="Add" tap="{{ showSpeciesSelector }}" isEnabled="{{ hasSearchResults }}"
+                  class="nature-button" width="80" height="35" col="1" />
+        </GridLayout>
+
+        <!-- Search Results -->
+        <ListView items="{{ searchResults }}" itemTap="{{ onSpeciesSelect }}" 
+                  visibility="{{ showSearchResults ? 'visible' : 'collapsed' }}"
+                  height="300" class="m-1">
+          <ListView.itemTemplate>
+            <GridLayout columns="*" rows="auto" class="species-card p-2">
+              <Label text="{{ commonName + ' - ' + scientificName + ' - ' + malayalamName }}" 
+                     textWrap="true" class="leading-none text-xl" color="#00008B" />
+            </GridLayout>
+          </ListView.itemTemplate>
+        </ListView>
+
+        <!-- Transect Entries -->
+        <Repeater items="{{ transectEntries }}" class="p-2">
+          <Repeater.itemTemplate>
+            <GridLayout columns="auto, *, auto" rows="auto, auto" class="species-card p-2">
+              <Label text="{{ serialNumber + '.' }}" col="0" class="text-xl p-2" />
+              <StackLayout col="1" class="p-2">
+                <Label text="{{ time }}" class="font-bold leading-none text-xl" color="#4A7856" />
+                <Label text="{{ speciesName }}" textWrap="true" class="leading-none text-xl" color="#00008B" />
+              </StackLayout>
+              <Label text="{{ count }}" col="2" class="font-bold text-xl p-2" color="#000000" />
+              <Label text="{{ comment ? '— ' + comment : '' }}"
+                     visibility="{{ comment ? 'visible' : 'collapsed' }}"
+                     row="1" col="1" class="text-sm p-2" textWrap="true" color="#2F5233" />
+            </GridLayout>
+          </Repeater.itemTemplate>
+        </Repeater>
+
+        <!-- Remove Item button (species tab only) -->
+        <Button text="Remove Item" tap="{{ removeItemByNumber }}" 
+                class="nature-button" backgroundColor="#7d3901" width="160" height="40" 
+                margin="4" horizontalAlignment="center" />
+      </StackLayout>
+
+      <!-- ===== Locations Tab ===== -->
+      <StackLayout visibility="{{ isLocationsTab ? 'visible' : 'collapsed' }}">
+        <!-- Record Location Button -->
+        <Button text="{{ isRecordingLocation ? 'Recording...' : 'Record Location' }}" 
+                tap="{{ recordLocation }}" 
+                class="nature-button" backgroundColor="#B22222" 
+                width="180" height="50" margin="8" horizontalAlignment="center"
+                isEnabled="{{ !isRecordingLocation }}" />
+
+        <!-- Locations Table Header -->
+        <GridLayout columns="auto, *, auto, auto" rows="auto" class="info-card m-1 p-2">
+          <Label text="Sl." col="0" class="font-bold text-sm p-1" color="#2243b6" />
+          <Label text="Timestamp" col="1" class="font-bold text-sm p-1" color="#2243b6" />
+          <Label text="Coordinates" col="2" class="font-bold text-sm p-1" color="#2243b6" />
+          <Label text="" col="3" class="font-bold text-sm p-1" />
+        </GridLayout>
+
+        <!-- Locations List -->
+        <Repeater items="{{ locationEntries }}" class="p-2">
+          <Repeater.itemTemplate>
+            <GridLayout columns="auto, *, auto, auto" rows="auto, auto" class="species-card p-2">
+              <Label text="{{ serialNumber + '.' }}" row="0" col="0" class="text-xl p-2" color="#4A7856" />
+              <Label text="{{ timestamp }}" row="0" col="1" class="text-sm p-2" textWrap="true" color="#333333" />
+              <Label text="{{ coordinates }}" row="0" col="2" class="font-bold text-sm p-2" textWrap="true" color="#00008B" />
+              <Label text="✕" row="0" col="3" tap="{{ $parents['Repeater'].removeLocation }}"
+                     class="text-sm p-2 font-bold" color="#B22222" />
+              <Label text="{{ label + (comment ? ' — ' + comment : '') }}"
+                     visibility="{{ label || comment ? 'visible' : 'collapsed' }}"
+                     row="1" col="1" colSpan="2" class="text-sm p-2" textWrap="true" color="#2F5233" />
+            </GridLayout>
+          </Repeater.itemTemplate>
+        </Repeater>
+
+        <!-- Empty state -->
+        <Label text="No locations recorded yet." 
+               visibility="{{ locationEntries.length > 0 ? 'collapsed' : 'visible' }}"
+               class="text-center p-4" color="#999999" textWrap="true" />
+      </StackLayout>
+
+      <StackLayout height="72" />
+    </StackLayout>
+  </ScrollView>
+    <Button text="◄" tap="{{ goBack }}" class="fab-back" backgroundColor="#008080" col="0" row="0" horizontalAlignment="right" verticalAlignment="bottom" />
+  </GridLayout>
+</Page>

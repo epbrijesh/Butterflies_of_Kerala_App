@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Edge-to-edge: padding so content is not hidden behind status/navigation bars.
+   Applied to the top-level ScrollView/GridLayout inside each page. */
+.edge-to-edge-top {
+  padding-top: 24;
+}
+.edge-to-edge-bottom {
+  padding-bottom: 48;
+}
+.edge-to-edge {
+  padding-top: 24;
+  padding-bottom: 48;
+}
+
+/* Denim Blue theme */
+.action-bar {
+  background-color: #006400;  /* GREEN */
+  color: #FFFFFF;
+}
+
+.page-background {
+  background-color: #EEE8AA;  /* PaleGreen background */
+}
+
+.search-bar {
+  background-color: #FFFFFF;
+  border-radius: 8;
+  padding: 8;
+  margin: 8;
+  border-width: 1;
+  border-color: #2243b6;  /* Denim Blue */
+  height: 40;
+}
+
+.species-card {
+  background-color: #FFFFFF;
+  border-radius: 12;
+  margin: 8 12;
+  elevation: 4;  /* Increased elevation for better shadow */
+  border-width: 1;
+  border-color: #a3a3a3;  /* Subtle border color */
+}
+
+.butterfly-card {
+  background-color: #FFFFFF;
+  border-radius: 12;
+  margin: 8 12;
+  elevation: 4;
+  border-width: 1;
+  border-color: #c90a0a;
+}
+
+.nature-button {
+  background-color: #2243b6;  /* Denim Blue */
+  color: #FFFFFF;
+  border-radius: 4;
+  padding: 4 8;
+  margin: 2;
+  font-size: 12;
+}
+
+.text-button {
+  background-color: #2243b6;  /* Denim Blue */
+  color: #FFFFFF;
+  border-radius: 4;
+  padding: 4 8;
+  margin: 2;
+  font-size: 12;
+}
+
+.nature-button:highlighted {
+  background-color: #1a3591;  /* Darker shade of Denim Blue */
+}
+
+.detail-container {
+  padding: 16;
+}
+
+.info-card {
+  background-color: #FFFFFF;
+  border-radius: 12;
+  margin: 8 0;
+  padding: 16;
+  elevation: 4;
+  border-width: 1;
+  border-color: #e2e8f0;
+}
+
+.photo-container {
+  margin-top: 16;
+}
+
+.photo-card {
+  background-color: #FFFFFF;
+  border-radius: 12;
+  margin: 8 0;
+  elevation: 4;
+  border-width: 1;
+  border-color: #e2e8f0;
+}
+
+.external-link {
+  color: #2243b6;  /* Denim Blue */
+  text-decoration: underline;
+  margin: 4 0;
+}
+
+.section-title {
+  color: #2243b6;  /* Denim Blue */
+  font-weight: bold;
+  font-size: 20;
+  margin: 12 0;
+}
+
+.leaf-bullet {
+  color: #2243b6;  /* Denim Blue */
+  margin-right: 8;
+}
+
+/* Floating Back button - bottom left corner */
+.fab-back {
+  background-color: #2243b6;
+  color: #FFFFFF;
+  border-radius: 28;
+  width: 56;
+  height: 56;
+  font-size: 22;
+  font-weight: bold;
+  elevation: 8;
+  margin: 16 16 72 16;
+  padding: 2;
+}
+
+.fab-back:highlighted {
+  background-color: #1a3591;
+}
+
+/* List item separator style */
+.list-separator {
+  height: 1;
+  background-color: #e2e8f0;
+  margin: 0 16;
+}
